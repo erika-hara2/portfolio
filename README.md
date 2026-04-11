@@ -1,46 +1,55 @@
 # WorkGroups（従業員一覧）サンプル
 
-このフォルダは、従業員一覧ページの構成練習用として作成したコードをまとめています。
+従業員一覧ページの構成練習用として作成したVue.jsアプリケーションです。
 
 ## ディレクトリ構成
 
+```
 src/
  ├─ main.ts
  ├─ App.vue
  ├─ style.css
- ├─ router/index.ts
- ├─ store/index.ts
- ├─ store/modules/workGroups.ts
+ ├─ router/
+ ├─ domain/
+ │    └─ workGroups/
+ │         ├─ index.ts          # エクスポート
+ │         ├─ types.ts          # 型定義
+ │         └─ init.ts           # 初期化関数
+ ├─ store/
+ │    └─ workGroups.ts          # Pinia ストア
  └─ pages/
-      ├─ containers/WorkGroups.vue        # 親（コンテナ）コンポーネント
-      └─ presentations/WorkGroups.vue     # 子（プレゼンテーション）コンポーネント
+      ├─ containers/
+      │    └─ WorkGroups.vue    # コンテナコンポーネント
+      └─ presentations/
+           └─ WorkGroups.vue    # プレゼンテーションコンポーネント
+```
 
 ## 実装方針
 
 ### 1. Container / Presentation パターン
-- `containers/WorkGroups.vue`
-  - Vuex からデータを取得してロジックを扱う
-- `presentations/WorkGroups.vue`
-  - 受け取った props を表示するだけ
 
-### 2. Vuex ストア
-`store/modules/workGroups.ts` に従業員一覧データを保持。
+- `containers/WorkGroups.vue` - ロジック担当（データ取得、検索処理）
+- `presentations/WorkGroups.vue` - 表示担当（propsを受け取って描画するだけ）
 
-### 3. 表示内容
-- ID
-- 所属（department）
-- 名前（name）
+### 2. Domain層
 
+`domain/workGroups/` に型定義と初期化ロジックを分離。
+
+### 3. 状態管理
+
+Piniaでワークグループのデータを管理。
 
 ## 使用技術
+
 - Vue 3
 - TypeScript
-- Vuex
+- Pinia
 - Tailwind CSS
+- Vite
 
 ## ローカル実行方法
+
+```bash
 npm install
 npm run dev
-
-## 補足
-- UI 分離 + Vuex の練習用の構成です。
+```
