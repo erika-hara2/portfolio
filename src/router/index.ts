@@ -1,11 +1,16 @@
-import { createRouter, createWebHistory } from 'vue-router';
-import WorkGroupsContainer from '@/pages/containers/WorkGroups.vue';
+import { createRouter, createWebHistory } from "vue-router";
+import WorkGroupsContainer from "@/pages/containers/WorkGroups.vue";
 
 const routes = [
   {
-    path: '/',
-    name: 'WorkGroups',
+    path: "/",
+    name: "WorkGroups",
     component: WorkGroupsContainer,
+  },
+  {
+    path: "/memo",
+    name: "Memo",
+    component: () => import("@/pages/MemoApp.vue"),
   },
 ];
 
