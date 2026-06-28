@@ -44,8 +44,6 @@ import noImage from "@/assets/no-image.png";
 
       <div class="w-16 h-1 bg-[#fe7e39] mx-auto mt-6"></div>
 
-      <h3 class="mt-12 text-3xl font-bold text-[#18216e]">原 絵里佳</h3>
-
       <p class="max-w-3xl mx-auto mt-8 text-gray-700 leading-9">
         フロントエンドエンジニアとして<br />
         Vue.js・TypeScriptを中心に<br />
@@ -73,9 +71,7 @@ import noImage from "@/assets/no-image.png";
             <img :src="noImage" class="h-56 w-full object-cover" />
 
             <div class="p-6">
-              <h3 class="text-2xl font-bold text-[#18216e]">
-                勤怠管理システム
-              </h3>
+              <h3 class="text-2xl font-bold text-[#18216e]">管理システム</h3>
 
               <p class="mt-4 text-sm text-gray-600">
                 SaaSプロダクト開発。 実務でのフロントエンド開発経験。
