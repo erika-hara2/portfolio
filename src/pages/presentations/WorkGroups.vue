@@ -1,83 +1,100 @@
 <template>
-  <div class="p-6">
-    <h2 class="text-2xl font-bold mb-4">ワークグループ一覧</h2>
+  <div class="bg-[#f7f2ea] min-h-screen">
+    <header class="h-20 flex items-center justify-center">
+      <h1 class="text-4xl font-bold text-[#18216e]">勤怠管理システム</h1>
+    </header>
 
-    <!-- 検索コントロール -->
-    <div class="mb-4 flex items-center gap-4">
-      <input
-        type="text"
-        :value="searchKeyword"
-        placeholder="名前または所属で検索..."
-        class="w-64 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-        @input="
-          $emit(
-            'update:searchKeyword',
-            ($event.target as HTMLInputElement).value,
-          )
-        "
-      />
-      <button
-        type="button"
-        class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
-        @click="$emit('search')"
-      >
-        検索
-      </button>
-      <button
-        type="button"
-        class="px-4 py-2 bg-gray-200 text-gray-700 rounded hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400"
-        @click="$emit('clear')"
-      >
-        クリア
-      </button>
-    </div>
+    <main class="max-w-4xl mx-auto p-8">
+      <section>
+        <h2 class="text-2xl font-bold">概要</h2>
+        <p class="mt-4">
+          勤怠管理システムのスケジュール申請機能を担当。
+          従業員が勤務予定や休憩時間を申請できる画面の実装を行った。
+          新規申請・閲覧・再申請の各モードに対応し、
+          就業規則や企業設定に応じて入力内容が動的に変化する仕様を実装した。
+        </p>
+      </section>
 
-    <!-- テーブル -->
-    <table class="table-fixed border border-gray-300">
-      <thead>
-        <tr class="bg-gray-100 border-b border-gray-300">
-          <th class="text-left py-3 px-4 font-semibold text-gray-700 w-16">
-            ID
-          </th>
-          <th class="text-left py-3 px-4 font-semibold text-gray-700 w-48">
-            所属
-          </th>
-          <th class="text-left py-3 px-4 font-semibold text-gray-700 w-48">
-            名前
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr
-          v-for="wg in workGroupList"
-          :key="wg.id"
-          class="border-b border-gray-200"
-        >
-          <td class="py-3 px-4 text-gray-800">{{ wg.id }}</td>
-          <td class="py-3 px-4 text-gray-800">{{ wg.department }}</td>
-          <td class="py-3 px-4 text-gray-800">{{ wg.name }}</td>
-        </tr>
-        <tr v-if="workGroupList.length === 0">
-          <td colspan="3" class="py-8 text-center text-gray-500">
-            該当するデータがありません
-          </td>
-        </tr>
-      </tbody>
-    </table>
+      <section class="mt-10">
+        <h2 class="text-2xl font-bold">担当範囲</h2>
+
+        <ul class="mt-4">
+          <li
+            class="relative pl-5 text-black before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:rounded-full before:bg-[#18216e]"
+          >
+            スケジュール申請フォームの実装
+          </li>
+
+          <li
+            class="relative pl-5 text-black before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:rounded-full before:bg-[#18216e]"
+          >
+            勤務予定、休憩時間の追加・削除機能
+          </li>
+
+          <li
+            class="relative pl-5 text-black before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:rounded-full before:bg-[#18216e]"
+          >
+            スケジュール雛形選択機能
+          </li>
+
+          <li
+            class="relative pl-5 text-black before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:rounded-full before:bg-[#18216e]"
+          >
+            勤怠グループ変更時の動的データ取得
+          </li>
+
+          <li
+            class="relative pl-5 text-black before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:rounded-full before:bg-[#18216e]"
+          >
+            バリデーション実装
+          </li>
+
+          <li
+            class="relative pl-5 text-black before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:rounded-full before:bg-[#18216e]"
+          >
+            申請、再申請、取り下げ機能
+          </li>
+
+          <li
+            class="relative pl-5 text-black before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:rounded-full before:bg-[#18216e]"
+          >
+            勤務パターンのバリデーション
+          </li>
+
+          <li
+            class="relative pl-5 text-black before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:rounded-full before:bg-[#18216e]"
+          >
+            エラーハンドリング実装
+          </li>
+
+          <li
+            class="relative pl-5 text-black before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:rounded-full before:bg-[#18216e]"
+          >
+            API連携
+          </li>
+        </ul>
+      </section>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-bold">技術的な工夫</h2>
+
+        <p class="mt-4">
+          このプロジェクトでは、画面状態の複雑さ（新規申請・閲覧・再申請）を整理するため、Composition
+          APIを用いてロジックをComposableへ分離し、状態管理と業務ロジックを切り離した設計としました。
+          また、勤務予定や休憩時間の追加・削除に対応するため、フォームデータを構造化し、動的に増減できる設計を採用することで、実際の業務フローに沿った柔軟な入力体験を実現しています。
+          さらに、就業規則や企業設定に応じて入力項目が変化する仕様をフロント側で吸収し、APIレスポンスに依存しすぎないUI制御を実装しました。これにより、仕様変更に対して影響範囲を局所化できる構造としています。
+          加えて、日跨ぎ勤務（例：22時〜翌5時など）に対応するため、時刻情報と日付種別を分離して管理し、正確な勤務時間の計算と表示ができるよう実装しました。
+          最後に、APIエラー時のハンドリングを統一し、ユーザーへのフィードバックを適切に行うことで、操作中断時のUX低下を防ぐ設計としています。
+        </p>
+      </section>
+
+      <section class="mt-10">
+        <h2 class="text-2xl font-bold">技術</h2>
+        <p class="mt-4">
+          Vue3 / TypeScript / Vuex / Vite / Tailwind CSS / Mockoon / Composition
+          API
+        </p>
+      </section>
+    </main>
   </div>
 </template>
-
-<script setup lang="ts">
-  import type { WorkGroup } from "@/domain/workGroups";
-
-  defineProps<{
-    workGroupList: WorkGroup[];
-    searchKeyword: string;
-  }>();
-
-  defineEmits<{
-    "update:searchKeyword": [value: string];
-    search: [];
-    clear: [];
-  }>();
-</script>

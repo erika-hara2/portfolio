@@ -1,35 +1,35 @@
 {
-  "uuid": "d7566a92-fa44-48f9-b88f-50fe363ff3b9",
+  "uuid": "34abd869-9f87-4ecb-bc79-1ef48f4d964c",
   "lastMigration": 33,
-  "name": "Work Group API",
+  "name": "Demo API",
   "endpointPrefix": "api/v2/staff",
   "latency": 0,
   "port": 3000,
   "hostname": "",
   "folders": [
     {
-      "uuid": "e0ce6194-2b34-406c-a124-f801f8a30aa5",
+      "uuid": "4b6efca7-4efb-462d-aa50-0c70364a733e",
       "name": "work_groups",
       "children": []
     }
   ],
   "routes": [
     {
-      "uuid": "f3143b9f-9f80-4d9c-b4fe-26bb26ff9306",
+      "uuid": "4e6343a1-353e-4374-896b-677ed5930d72",
       "type": "http",
-      "documentation": "勤務グループ取得",
+      "documentation": "勤務グループ一覧取得",
       "method": "get",
-      "endpoint": "companies/:company_id/employees/:employee_id/work_groups",
+      "endpoint": "work_groups",
       "responses": [
         {
-          "uuid": "eeaf8dec-eba7-4039-b5fe-d309443f4968",
+          "uuid": "68697c48-48a6-479b-b979-3b1197250cf8",
           "body": "{}",
           "latency": 0,
           "statusCode": 200,
-          "label": "デフォルト",
+          "label": "一覧取得",
           "headers": [],
           "bodyType": "FILE",
-          "filePath": "./api/work_groups/workgroup.json",
+          "filePath": "./api/work_groups/list.json",
           "databucketID": "",
           "sendFileAsBody": false,
           "rules": [],
@@ -49,11 +49,11 @@
   "rootChildren": [
     {
       "type": "folder",
-      "uuid": "e0ce6194-2b34-406c-a124-f801f8a30aa5"
+      "uuid": "4b6efca7-4efb-462d-aa50-0c70364a733e"
     },
     {
       "type": "route",
-      "uuid": "f3143b9f-9f80-4d9c-b4fe-26bb26ff9306"
+      "uuid": "4e6343a1-353e-4374-896b-677ed5930d72"
     }
   ],
   "proxyMode": false,
